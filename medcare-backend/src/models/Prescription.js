@@ -1,3 +1,5 @@
+const mongoose = require('mongoose');
+
 const PrescriptionSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
@@ -5,7 +7,24 @@ const PrescriptionSchema = new mongoose.Schema({
     required: true
   },
 
-  fileUrl: { type: String, required: true },
+  doctorId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true
+  },
+
+  medicines: [{
+    medicineId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Medicine",
+      required: true
+    },
+    dosage: String,
+    duration: String,
+    instructions: String
+  }],
+
+  notes: String,
 
   status: {
     type: String,
